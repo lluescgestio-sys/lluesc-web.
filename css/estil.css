@@ -33,11 +33,12 @@ p { margin: 0 0 1em; }
 /* davant dels títols petits, la teulada gran del logo (mateix traç), centrada amb el text */
 .eyebrow::before { content: ""; flex: none; width: 28px; height: 9px; background: var(--detall); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='475 564 763 248'%3E%3Cpath d='M475 771L855 564L1238 771L1209 812L855 623L503 812Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='475 564 763 248'%3E%3Cpath d='M475 771L855 564L1238 771L1209 812L855 623L503 812Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .h2 { font-size: clamp(24px, 3vw, 36px); }
-/* lletres que pugen amb el scroll (js/flota.js) */
-/* cada paraula és una ranura d'on surten les lletres; marge a baix perquè les lletres com la g no quedin tallades */
+/* títols que es despleguen com un paper (js/flota.js) */
 .fl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.fl-mot { display: inline-block; white-space: nowrap; vertical-align: top; overflow: hidden; padding-bottom: .25em; margin-bottom: -.25em; }
-.fl-l { display: inline-block; transform-origin: 50% 0; will-change: transform, opacity; }
+.fl-mot { display: inline-block; white-space: nowrap; }
+.fl-l { position: relative; display: inline-block; transform-origin: 50% 0; backface-visibility: hidden; will-change: transform, opacity; }
+/* ombra del plec mentre la lletra encara està doblegada */
+.fl-l::after { content: attr(data-t); position: absolute; inset: 0; pointer-events: none; color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.22) 42%, rgba(255,255,255,.26) 100%); -webkit-background-clip: text; background-clip: text; opacity: var(--plec, 0); }
 .lead { font-size: 19px; color: var(--suau); max-width: 60ch; }
 
 /* Botons */
@@ -52,6 +53,9 @@ p { margin: 0 0 1em; }
 .on-dark .btn.line:hover { background: var(--blanc); color: var(--negre); border-color: var(--blanc); }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .tel-link { align-self: center; margin-left: 12px; font-weight: 600; font-size: 14px; color: inherit; text-decoration: underline var(--detall) 2px; text-underline-offset: 5px; }
+/* hero: «Veure obres» més petit i granat en passar-hi el ratolí o tocar-lo */
+.hero .btn.line { padding: 11px 20px; font-size: 14px; }
+.hero .btn.line:hover, .hero .btn.line:focus-visible, .hero .btn.line:active { background: var(--groc); border-color: var(--groc); color: var(--blanc); }
 
 /* Logo (SVG en línia, pren el color del text) */
 .logo-svg { display: block; height: 100%; width: auto; fill: currentColor; }

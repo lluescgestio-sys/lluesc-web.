@@ -1,9 +1,9 @@
-// Títols de secció: les lletres pugen estirades i s'assenten amb el scroll (com «ScrollFloat» de React Bits, sense llibreries)
+// Títols de secció: cada lletra es desplega com un paper des de dalt (com «FoldText» de React Bits, sense llibreries)
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var PAS = 0.03, ESTIRA = 2.3, ESTRENY = Math.pow(ESTIRA, -0.43);
+  var DURA = 650, PAS = 45, ANGLE = 92, OMBRA = 0.55; // ms per lletra, ms entre lletres, graus, foscor del plec
   var tanca = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var back = function (p) { var s = 2 * 1.525; p *= 2; return p < 1 ? 0.5 * p * p * ((s + 1) * p - s) : 0.5 * ((p -= 2) * p * ((s + 1) * p + s) + 2); };
+  var suau = function (p) { return 1 - Math.pow(1 - p, 3); }; // power3.out
 
   // títols i subtítols de secció; no els de dalt de tot de la pàgina, que es veuen sense fer scroll
   var trets = [].filter.call(document.querySelectorAll("main h2, main .eyebrow"), function (h) { return !h.closest(".hero, .page-head"); });
@@ -32,6 +32,7 @@
           var l = document.createElement("span");
           l.className = "fl-l";
           l.textContent = c;
+          l.setAttribute("data-t", c); // per a l'ombra del plec
           m.appendChild(l);
           lletres.push(l);
         });
@@ -44,26 +45,26 @@
   });
   if (!titols.length) return;
 
-  // p de 0 a 1: les lletres entren una darrere l'altra
-  function pinta(t, p) {
-    var total = 1 + PAS * (t.ll.length - 1);
+  // ms: temps des que comença; cada lletra es desplega 45 ms després de l'anterior
+  function pinta(t, ms) {
     t.ll.forEach(function (l, i) {
-      var e = back(tanca(p * total - i * PAS));
-      l.style.opacity = tanca(e);
-      l.style.transform = p >= 1 ? "" : "translateY(" + (120 * (1 - e)).toFixed(1) + "%) scale(" + (ESTRENY + (1 - ESTRENY) * e).toFixed(3) + "," + (ESTIRA + (1 - ESTIRA) * e).toFixed(3) + ")";
+      var e = suau(tanca((ms - i * PAS) / DURA));
+      l.style.opacity = e.toFixed(3);
+      l.style.transform = e >= 1 ? "" : "perspective(700px) rotateX(" + (-(1 - e) * ANGLE).toFixed(1) + "deg)";
+      l.style.setProperty("--plec", (OMBRA * (1 - e)).toFixed(3));
     });
   }
-  // quan el títol entra a la pantalla, les lletres pugen soles en 1 segon i sempre acaben ben posades
+  // quan el títol entra a la pantalla, les lletres es despleguen soles i sempre acaben ben posades
   function anima(t) {
-    var t0 = performance.now();
+    var t0 = performance.now(), fi = DURA + PAS * (t.ll.length - 1);
     requestAnimationFrame(function pas(ara) {
-      var p = tanca((ara - t0) / 1000);
-      pinta(t, p);
-      if (p < 1) requestAnimationFrame(pas);
+      var ms = Math.min(fi, ara - t0);
+      pinta(t, ms);
+      if (ms < fi) requestAnimationFrame(pas);
     });
   }
   var obs = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { obs.unobserve(e.target); anima(titols[trets.indexOf(e.target)]); } });
-  }, { rootMargin: "0px 0px -12% 0px" });
+  }, { rootMargin: "0px 0px -18% 0px" });
   titols.forEach(function (t) { pinta(t, 0); obs.observe(t.h); });
 })();
