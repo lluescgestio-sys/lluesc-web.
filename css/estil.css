@@ -33,6 +33,10 @@ p { margin: 0 0 1em; }
 /* davant dels títols petits, la teulada gran del logo (mateix traç), centrada amb el text */
 .eyebrow::before { content: ""; flex: none; width: 28px; height: 9px; background: var(--detall); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='475 564 763 248'%3E%3Cpath d='M475 771L855 564L1238 771L1209 812L855 623L503 812Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='475 564 763 248'%3E%3Cpath d='M475 771L855 564L1238 771L1209 812L855 623L503 812Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .h2 { font-size: clamp(24px, 3vw, 36px); }
+/* lletres que pugen amb el scroll (js/flota.js) */
+.flota { overflow: hidden; }
+.fl-mot { display: inline-block; white-space: nowrap; }
+.fl-l { display: inline-block; transform-origin: 50% 0; will-change: transform, opacity; }
 .lead { font-size: 19px; color: var(--suau); max-width: 60ch; }
 
 /* Botons */
@@ -568,3 +572,10 @@ html.car-obert { overflow: hidden; }
 
 /* Menys espai entre Obres recents i Qui som (a l'ordinador van seguides) */
 @media (min-width: 761px) { #qui-som { padding-top: 56px; } }
+
+/* Obres recents: la targeta s'inclina cap al ratolí (js/inclina.js) */
+.obra.inclina { transition: transform .45s cubic-bezier(.2,.7,.3,1); will-change: transform; }
+.obra.inclina:hover { transition-duration: .12s; }
+.obra-llum { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(farthest-corner circle at var(--lx, 50%) var(--ly, 50%), rgba(255,255,255,.22), rgba(255,255,255,0) 55%); mix-blend-mode: screen; }
+.obra.inclina:hover .obra-llum { opacity: 1; }
+#obres-rail:has(.inclina) { padding-block: 10px; margin-block: -10px; } /* marge perquè la inclinació no quedi tallada */
