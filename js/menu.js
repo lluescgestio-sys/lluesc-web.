@@ -124,15 +124,16 @@
     var lerpN = function (a, b, x) { return a + (b - a) * x; };
     obsG.observe(zm);
   }
-  // portada: la casa es construeix a mesura que es fa scroll
+  // portada: vídeo de l'obra a la casa acabada (vertical al mòbil, horitzontal a l'ordinador); amb el moviment reduït, foto fixa
   var hs = document.getElementById("hero-scroll"), vid = document.getElementById("hero-video");
   var calma = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // al mòbil, el vídeo del dron; només es baixa allà, a l’ordinador no
-  if (hs && vid && !calma && window.matchMedia && matchMedia("(max-width: 760px)").matches) {
+  if (hs && vid && !calma) {
+    var mobil = window.matchMedia && matchMedia("(max-width: 760px)").matches;
+    if (!mobil) { vid.poster = vid.getAttribute("data-poster-pc"); hs.classList.add("amb-video"); }
     vid.muted = true;
     vid.setAttribute("autoplay", "");
     vid.preload = "auto";
-    var adreca = vid.getAttribute("data-src");
+    var adreca = vid.getAttribute(mobil ? "data-src" : "data-src-pc");
     // l’iPhone no deixa engegar vídeos sols amb l’estalvi de bateria, però sí un mp4 posat com a imatge, que es mou com un gif
     // (només com a recurs: la imatge s’ha de baixar sencera abans de moure’s, el vídeo arrenca de seguida)
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -161,29 +162,12 @@
     vid.addEventListener("playing", function () {
       ["touchend", "click"].forEach(function (ev) { document.removeEventListener(ev, toc); });
     });
-  } else if (hs && !calma) {
-    var capes = hs.querySelectorAll(".hero-img img"), nom = document.getElementById("fase-nom");
-    var noms = ["Solar", "Fonaments", "Estructura", "Casa acabada"];
-    hs.classList.add("actiu");
-    var pinta = function () {
-      var recorregut = hs.offsetHeight - innerHeight;
-      var p = recorregut > 0 ? Math.min(1, Math.max(0, -hs.getBoundingClientRect().top / recorregut)) : 1;
-      // l’últim quart del recorregut es queda a la casa acabada, perquè es vegi
-      var t = Math.min(1, p / 0.75) * (capes.length - 1);
-      for (var i = 1; i < capes.length; i++) capes[i].style.opacity = Math.min(1, Math.max(0, t - (i - 1)));
-      if (nom) nom.textContent = "Recreació · " + noms[Math.min(noms.length - 1, Math.round(t))];
-    };
-    pinta();
-    window.addEventListener("scroll", pinta, { passive: true });
-    window.addEventListener("resize", pinta);
   }
   var top = document.getElementById("top"), btn = document.getElementById("menu-btn");
   if (!top || !btn) return;
   // barra transparent a dalt de tot; en baixar apareix el fons blanc
-  // a la portada, la barra blanca no surt fins que s’acaba l’scroll de la casa que es construeix
   function transp() {
-    var limit = hs && hs.classList.contains("actiu") ? hs.offsetTop + hs.offsetHeight - innerHeight - 10 : 40;
-    top.classList.toggle("transp", window.scrollY < limit && !top.classList.contains("open"));
+    top.classList.toggle("transp", window.scrollY < 40 && !top.classList.contains("open"));
   }
   transp();
   window.addEventListener("scroll", transp, { passive: true });
