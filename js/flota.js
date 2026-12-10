@@ -36,23 +36,26 @@
   });
   if (!titols.length) return;
 
-  function pinta() {
-    var vh = innerHeight;
-    titols.forEach(function (t) {
-      var r = t.h.getBoundingClientRect(), c = r.top + r.height / 2;
-      // comença quan el títol entra per baix; acaba quan el peu arriba al 60% de la pantalla
-      var c0 = vh + r.height / 2, c1 = vh * 0.6 - r.height / 2;
-      var p = tanca((c0 - c) / (c0 - c1)), total = 1 + PAS * (t.ll.length - 1);
-      t.ll.forEach(function (l, i) {
-        var e = back(tanca(p * total - i * PAS));
-        l.style.opacity = tanca(e);
-        l.style.transform = "translateY(" + (120 * (1 - e)).toFixed(1) + "%) scale(" + (ESTRENY + (1 - ESTRENY) * e).toFixed(3) + "," + (ESTIRA + (1 - ESTIRA) * e).toFixed(3) + ")";
-      });
+  // p de 0 a 1: les lletres entren una darrere l'altra
+  function pinta(t, p) {
+    var total = 1 + PAS * (t.ll.length - 1);
+    t.ll.forEach(function (l, i) {
+      var e = back(tanca(p * total - i * PAS));
+      l.style.opacity = tanca(e);
+      l.style.transform = p >= 1 ? "" : "translateY(" + (120 * (1 - e)).toFixed(1) + "%) scale(" + (ESTRENY + (1 - ESTRENY) * e).toFixed(3) + "," + (ESTIRA + (1 - ESTIRA) * e).toFixed(3) + ")";
     });
   }
-  var demanat = false;
-  function vigila() { if (!demanat) { demanat = true; requestAnimationFrame(function () { demanat = false; pinta(); }); } }
-  addEventListener("scroll", vigila, { passive: true });
-  addEventListener("resize", vigila);
-  pinta();
+  // quan el títol entra a la pantalla, les lletres pugen soles en 1 segon i sempre acaben ben posades
+  function anima(t) {
+    var t0 = performance.now();
+    requestAnimationFrame(function pas(ara) {
+      var p = tanca((ara - t0) / 1000);
+      pinta(t, p);
+      if (p < 1) requestAnimationFrame(pas);
+    });
+  }
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { obs.unobserve(e.target); anima(titols[trets.indexOf(e.target)]); } });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  titols.forEach(function (t) { pinta(t, 0); obs.observe(t.h); });
 })();
