@@ -263,6 +263,10 @@ footer p { margin: 0 0 8px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--blanc); }
 footer .legal { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.12); padding-top: 26px; margin-top: 30px; font-size: 13px; }
+/* el logo gran i difuminat al peu, amb la C groga */
+footer .peu-marca { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: clamp(28px, 5vw, 64px); margin-bottom: calc(-1 * clamp(0px, 3vw, 40px)); }
+footer .peu-marca svg { display: block; width: 100%; height: auto; fill: rgba(255,255,255,.07); }
+footer .peu-marca .c { fill: var(--detall); }
 
 
 @media (max-width: 1020px) {
