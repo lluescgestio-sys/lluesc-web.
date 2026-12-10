@@ -99,7 +99,7 @@ html { scroll-padding-top: 68px; }
 .hero h1 { color: var(--blanc); font-size: clamp(28px, 3vw, 44px); line-height: 1.3; font-weight: 700; } /* la Michroma no té negreta: el navegador la simula */
 /* ï feta amb la ı de la Michroma i dos punts dibuixats (la ï de la lletra té els punts massa petits) */
 .hero h1 .ii { position: relative; }
-.hero h1 .ii::after { content: ""; position: absolute; left: 50%; top: .33em; width: .15em; height: .15em; margin-left: -.24em; background: currentColor; box-shadow: .33em 0 currentColor; }
+.hero h1 .ii::after { content: ""; position: absolute; left: 50%; top: .36em; width: .11em; height: .11em; margin-left: -.155em; background: currentColor; box-shadow: .2em 0 currentColor; }
 .hero h1 em { font-style: normal; color: var(--blanc); background: var(--groc); padding: 0 .12em; display: inline-block; line-height: 1.25; margin-top: .12em; }
 .hero .lead { color: rgba(255,255,255,.75); margin-top: 26px; }
 .hero .eyebrow { color: rgba(255,255,255,.7); }
