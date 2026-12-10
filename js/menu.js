@@ -180,5 +180,17 @@
   document.querySelectorAll("#nav a").forEach(function (a) {
     a.addEventListener("click", function () { top.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
   });
+  // portada: en baixar, el menú marca l'apartat on ets (Inici, Serveis, Obres recents, Nosaltres)
+  var nav = document.getElementById("nav"), apartats = [["/", null], ["/#serveis", "serveis"], ["obres", "hscroll"], ["/#qui-som", "qui-som"]];
+  if (nav && document.getElementById("serveis")) {
+    apartats = apartats.map(function (t) { return { a: nav.querySelector('a[href="' + t[0] + '"]'), s: t[1] && document.getElementById(t[1]) }; }).filter(function (t) { return t.a; });
+    var marca = function () {
+      var ara = apartats[0];
+      apartats.forEach(function (t) { if (t.s && t.s.getBoundingClientRect().top < innerHeight * 0.4) ara = t; });
+      apartats.forEach(function (t) { if (t === ara) t.a.setAttribute("aria-current", t.s ? "location" : "page"); else t.a.removeAttribute("aria-current"); });
+    };
+    marca();
+    window.addEventListener("scroll", marca, { passive: true });
+  }
   document.addEventListener("touchstart", function () {}, { passive: true }); // perquè l’iPhone pinti els botons en tocar-los (:active)
 })();

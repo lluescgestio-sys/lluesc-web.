@@ -82,7 +82,7 @@ html { scroll-padding-top: 68px; }
 /* menú: en lloc de la ratlla de sota, la teulada dels subtítols a sobre, que es dibuixa d'esquerra a dreta */
 #nav a { position: relative; background: none; }
 #nav a:not([href="contacte"])::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 8px; background: var(--ratlla); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 50,1 99,7' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 50,1 99,7' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .35s cubic-bezier(.65, 0, .35, 1); }
-#nav a:hover::before, #nav a:focus-visible::before, #nav a[aria-current="page"]::before { clip-path: inset(0 0 0 0); }
+#nav a:hover::before, #nav a:focus-visible::before, #nav a[aria-current]::before { clip-path: inset(0 0 0 0); }
 .top.open #nav a::before { display: none; }
 /* Contacte, en requadre al menú d'escriptori perquè es vegi més */
 .top:not(.open) #nav a[href="contacte"] { padding: 6px 16px; border: 2px solid currentColor; background: none; transition: background-color .2s, border-color .2s, color .2s; }
