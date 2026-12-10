@@ -51,6 +51,7 @@ p { margin: 0 0 1em; }
 .on-dark .btn.line { color: var(--blanc); border-color: rgba(255,255,255,.5); }
 .on-dark .btn.line:hover { background: var(--blanc); color: var(--negre); border-color: var(--blanc); }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.tel-link { align-self: center; margin-left: 12px; font-weight: 600; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
 
 /* Logo (SVG en línia, pren el color del text) */
 .logo-svg { display: block; height: 100%; width: auto; fill: currentColor; }
@@ -166,7 +167,7 @@ html { scroll-padding-top: 68px; }
 @media (max-width: 900px) { .film .wrap { grid-template-columns: 1fr; gap: 30px; } .film br { display: none; } }
 @media (min-width: 901px) { .film .h2 { text-align: center; } .film .eyebrow { justify-content: center; } }
 /* fets en xifres */
-.fets { list-style: none; padding: 0; margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.fets { list-style: none; padding: 0; margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 28px; }
 .fets li { padding: 26px 24px 0 0; border-top: 3px solid var(--negre); }
 .fets b { display: block; font: 400 clamp(38px, 4.4vw, 60px)/1 var(--tit); color: var(--groc); font-variant-numeric: tabular-nums; }
 .fets li > span { display: block; margin-top: 12px; font-weight: 600; color: var(--negre); }
