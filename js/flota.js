@@ -6,16 +6,24 @@
   var back = function (p) { var s = 2 * 1.525; p *= 2; return p < 1 ? 0.5 * p * p * ((s + 1) * p - s) : 0.5 * ((p -= 2) * p * ((s + 1) * p + s) + 2); };
 
   // títols i subtítols de secció; no els de dalt de tot de la pàgina, que es veuen sense fer scroll
-  var trets = [].filter.call(document.querySelectorAll("main h2:not(.qui-tit), main .eyebrow"), function (h) { return !h.closest(".hero, .page-head"); });
+  var trets = [].filter.call(document.querySelectorAll("main h2, main .eyebrow"), function (h) { return !h.closest(".hero, .page-head"); });
   var titols = trets.map(function (h) {
     var sr = document.createElement("span"); // el text sencer per als lectors de pantalla
     sr.className = "fl-sr";
-    sr.textContent = h.textContent.replace(/\s+/g, " ").trim();
+    sr.textContent = h.getAttribute("aria-label") || h.textContent.replace(/\s+/g, " ").trim();
     var tros = document.createElement("span"); // tot en una peça: el subtítol és flex amb la teulada al davant
     tros.setAttribute("aria-hidden", "true");
     var lletres = [];
     [].slice.call(h.childNodes).forEach(function (n) {
-      if (n.nodeType !== 3) { tros.appendChild(n); return; } // el <br> es queda on és
+      if (n.nodeName === "BR") { tros.appendChild(n); return; } // el <br> es queda on és
+      if (n.nodeType !== 3) { // la paraula que canvia de «Nosaltres» puja sencera, com una lletra més
+        var r = document.createElement("span");
+        r.className = "fl-mot";
+        r.appendChild(n);
+        tros.appendChild(r);
+        lletres.push(n);
+        return;
+      }
       n.textContent.split(/(\s+)/).forEach(function (mot) {
         if (!mot.trim()) { tros.appendChild(document.createTextNode(mot)); return; }
         var m = document.createElement("span");
