@@ -267,6 +267,12 @@ footer .legal { grid-column: 1 / -1; display: flex; justify-content: space-betwe
 footer .peu-marca { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: clamp(28px, 5vw, 64px); margin-bottom: calc(-1 * clamp(0px, 3vw, 40px)); }
 footer .peu-marca svg { display: block; width: 100%; height: auto; fill: rgba(255,255,255,.07); }
 footer .peu-marca .c { fill: var(--detall); }
+@media (max-width: 760px) { /* mòbil: logo i frases a l'esquerra, contacte a la dreta */
+  footer .wrap { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  footer .flogo { height: 64px; }
+  footer h4 { margin-top: 4px; }
+  footer .wrap > div:first-child p { font-size: 14px; white-space: nowrap; }
+}
 
 
 @media (max-width: 1020px) {
@@ -306,7 +312,7 @@ footer .peu-marca .c { fill: var(--detall); }
   .facts div:first-child { border-top: 0; }
   .facts b { font-size: 17px; }
   .zona { padding: 28px; }
-  footer .wrap { grid-template-columns: 1fr; }
+  footer .wrap { grid-template-columns: 1fr 1fr; } /* logo i contacte, meitat i meitat */
 }
 /* Entrada del logo (només a l'inici, un cop per sessió) */
 .entrada { display: none; }
