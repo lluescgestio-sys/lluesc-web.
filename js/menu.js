@@ -192,5 +192,10 @@
     marca();
     window.addEventListener("scroll", marca, { passive: true });
   }
+  // Serveis: tota la targeta porta a les seves obres, no només «Veure →»
+  document.querySelectorAll(".servei").forEach(function (s) {
+    var a = s.querySelector(".servei-link");
+    if (a) s.addEventListener("click", function (e) { if (!e.target.closest("a")) a.click(); });
+  });
   document.addEventListener("touchstart", function () {}, { passive: true }); // perquè l’iPhone pinti els botons en tocar-los (:active)
 })();
