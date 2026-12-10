@@ -5,17 +5,21 @@
   var tanca = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var back = function (p) { var s = 2 * 1.525; p *= 2; return p < 1 ? 0.5 * p * p * ((s + 1) * p - s) : 0.5 * ((p -= 2) * p * ((s + 1) * p + s) + 2); };
 
-  var titols = [].map.call(document.querySelectorAll("main h2:not(.qui-tit)"), function (h) {
-    h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+  // títols i subtítols de secció; no els de dalt de tot de la pàgina, que es veuen sense fer scroll
+  var trets = [].filter.call(document.querySelectorAll("main h2:not(.qui-tit), main .eyebrow"), function (h) { return !h.closest(".hero, .page-head"); });
+  var titols = trets.map(function (h) {
+    var sr = document.createElement("span"); // el text sencer per als lectors de pantalla
+    sr.className = "fl-sr";
+    sr.textContent = h.textContent.replace(/\s+/g, " ").trim();
+    var tros = document.createElement("span"); // tot en una peça: el subtítol és flex amb la teulada al davant
+    tros.setAttribute("aria-hidden", "true");
     var lletres = [];
     [].slice.call(h.childNodes).forEach(function (n) {
-      if (n.nodeType !== 3) return; // el <br> es queda on és
-      var f = document.createDocumentFragment();
+      if (n.nodeType !== 3) { tros.appendChild(n); return; } // el <br> es queda on és
       n.textContent.split(/(\s+)/).forEach(function (mot) {
-        if (!mot.trim()) { f.appendChild(document.createTextNode(mot)); return; }
+        if (!mot.trim()) { tros.appendChild(document.createTextNode(mot)); return; }
         var m = document.createElement("span");
         m.className = "fl-mot";
-        m.setAttribute("aria-hidden", "true");
         Array.from(mot).forEach(function (c) {
           var l = document.createElement("span");
           l.className = "fl-l";
@@ -23,10 +27,11 @@
           m.appendChild(l);
           lletres.push(l);
         });
-        f.appendChild(m);
+        tros.appendChild(m);
       });
-      h.replaceChild(f, n);
+      h.removeChild(n);
     });
+    h.append(sr, tros);
     return { h: h, ll: lletres };
   });
   if (!titols.length) return;

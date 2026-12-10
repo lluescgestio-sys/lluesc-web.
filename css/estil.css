@@ -35,6 +35,7 @@ p { margin: 0 0 1em; }
 .h2 { font-size: clamp(24px, 3vw, 36px); }
 /* lletres que pugen amb el scroll (js/flota.js) */
 /* cada paraula és una ranura d'on surten les lletres; marge a baix perquè les lletres com la g no quedin tallades */
+.fl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .fl-mot { display: inline-block; white-space: nowrap; vertical-align: top; overflow: hidden; padding-bottom: .25em; margin-bottom: -.25em; }
 .fl-l { display: inline-block; transform-origin: 50% 0; will-change: transform, opacity; }
 .lead { font-size: 19px; color: var(--suau); max-width: 60ch; }
