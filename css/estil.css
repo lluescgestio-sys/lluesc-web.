@@ -77,6 +77,11 @@ html { scroll-padding-top: 68px; }
 #nav a { --ratlla: var(--groc); text-decoration: none; font-weight: 500; font-size: 15px; padding: 6px 0 8px; background: linear-gradient(var(--ratlla), var(--ratlla)) no-repeat right bottom / 0 2px; transition: background-size .35s cubic-bezier(.65, 0, .35, 1); }
 #nav a:hover, #nav a:focus-visible, #nav a[aria-current="page"] { background-position: left bottom; background-size: 100% 2px; }
 @media (prefers-reduced-motion: reduce) { #nav a { transition: none; } }
+/* menú: en lloc de la ratlla de sota, la teulada dels subtítols a sobre, que es dibuixa d'esquerra a dreta */
+#nav a { position: relative; background: none; }
+#nav a:not([href="contacte"])::before { content: ""; position: absolute; left: 50%; top: -8px; width: 22px; height: 7px; margin-left: -11px; background: var(--detall); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='475 564 763 248'%3E%3Cpath d='M475 771L855 564L1238 771L1209 812L855 623L503 812Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='475 564 763 248'%3E%3Cpath d='M475 771L855 564L1238 771L1209 812L855 623L503 812Z'/%3E%3C/svg%3E") center / contain no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .35s cubic-bezier(.65, 0, .35, 1); }
+#nav a:hover::before, #nav a:focus-visible::before, #nav a[aria-current="page"]::before { clip-path: inset(0 0 0 0); }
+.top.open #nav a::before { display: none; }
 /* Contacte, en requadre al menú d'escriptori perquè es vegi més */
 .top:not(.open) #nav a[href="contacte"] { padding: 6px 16px; border: 2px solid currentColor; background: none; transition: background-color .2s, border-color .2s, color .2s; }
 .top:not(.open) #nav a[href="contacte"]:hover, .top:not(.open) #nav a[href="contacte"][aria-current="page"] { background: var(--groc); border-color: var(--groc); color: var(--blanc); }
