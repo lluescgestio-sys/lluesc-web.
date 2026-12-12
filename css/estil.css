@@ -511,7 +511,18 @@ html.car-obert { overflow: hidden; }
 .fila .pc { flex: var(--r) 1 0; min-width: 0; margin: 0; }
 .pc-quadre .pc-obre img { aspect-ratio: 1.5; object-fit: cover; }
 @media (max-width: 640px) { .pc-quadre .pc-obre img { aspect-ratio: 1; } }
-@media (max-width: 640px) { .fila { gap: 8px; margin-bottom: 8px; } } /* mosaic com a l'ordinador */
+/* mòbil: mosaic tipus Pinterest, dues columnes i cada foto amb un enquadrament diferent (l'ordre baixa per columnes) */
+@media (max-width: 640px) {
+  .obres-graella-sec:not(.filtrat) { columns: 2; column-gap: 8px; padding-inline: max(20px, 5vw); }
+  .obres-graella-sec:not(.filtrat) .filtres { column-span: all; width: auto; }
+  .obres-graella-sec:not(.filtrat) .fila { display: contents; }
+  .obres-graella-sec:not(.filtrat) .pc { margin: 0 0 8px; }
+  .obres-graella-sec:not(.filtrat) .pc-obre img { aspect-ratio: var(--enq, 1); object-fit: cover; object-position: var(--pos, center); }
+  #obra-nova { --enq: .75; } #reformes { --enq: .6; } #casa-unifamiliar { --enq: 1; }
+  #mas-palou { --enq: .8; } #piscines { --enq: .8; } #masies { --enq: 1; }
+  #explotacions { --enq: 1; --pos: 50% 85%; } #paviments { --enq: 1.1; --pos: 50% 70%; } #murs { --enq: .9; --pos: 40% 90%; }
+  #masies { --pos: 75% 50%; } #obra-nova { --pos: 30% 50%; }
+}
 @media (min-width: 1600px) { .fila { gap: calc(14px * var(--k)); margin-bottom: calc(14px * var(--k)); } }
 
 /* Portada al mòbil: el vídeo vertical del dron ocupa tota la pantalla, en lloc de la casa que es construeix */
