@@ -581,6 +581,7 @@ html.car-obert { overflow: hidden; }
 .filtres-obre { display: none; }
 @media (max-width: 760px) {
   .filtres { justify-content: flex-end; gap: 6px; margin-bottom: 14px; } /* compactes i a la dreta, alineats amb les fotos */
+  .obres-graella-sec { padding-top: 8px; } /* filtres enganxats al text de sobre */
   .filtres a { min-height: 34px; padding: 0 12px; font-size: 13px; }
   .filtres-obre svg { width: 16px; height: 16px; }
   .filtres-obre { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(255,255,255,.3); background: none; color: var(--blanc); cursor: pointer; }
