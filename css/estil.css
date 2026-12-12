@@ -275,6 +275,8 @@ footer .peu-marca .c { fill: var(--detall); }
   footer .wrap > div:first-child p, footer .peu-contacte p { font-size: 14px; line-height: 26px; white-space: nowrap; }
   footer .peu-contacte p a { min-height: 26px; } /* les opcions a l'alçada de les tres frases */
   footer .peu-contacte h4 { margin: 34px 0 32px; } /* «Contacte» a l'alçada de LLUESC */
+  footer .wrap > div:first-child, footer .peu-contacte { text-align: center; } /* els dos blocs centrats a la seva meitat */
+  footer .flogo { margin-inline: auto; }
 }
 
 
