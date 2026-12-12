@@ -511,17 +511,18 @@ html.car-obert { overflow: hidden; }
 .fila .pc { flex: var(--r) 1 0; min-width: 0; margin: 0; }
 .pc-quadre .pc-obre img { aspect-ratio: 1.5; object-fit: cover; }
 @media (max-width: 640px) { .pc-quadre .pc-obre img { aspect-ratio: 1; } }
-/* mòbil: mosaic tipus Pinterest, dues columnes i cada foto amb un enquadrament diferent (l'ordre baixa per columnes) */
+/* mòbil: mosaic tipus Pinterest de dues columnes, en ordre fila a fila (cada obra va a la columna que queda més curta).
+   La graella fa files d'1/20 de l'amplada d'una columna (--u); cada obra n'ocupa --s (la seva alçada + l'espai de sota) */
 @media (max-width: 640px) {
-  .obres-graella-sec:not(.filtrat) { columns: 2; column-gap: 8px; padding-inline: max(20px, 5vw); }
-  .obres-graella-sec:not(.filtrat) .filtres { column-span: all; width: auto; }
+  .obres-graella-sec:not(.filtrat) { --u: calc((100vw - 2 * max(20px, 5vw) - 8px) / 40); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: var(--u); column-gap: 8px; padding-inline: max(20px, 5vw); }
+  .obres-graella-sec:not(.filtrat) .filtres { grid-column: 1 / -1; width: auto; margin: 0 0 14px; }
   .obres-graella-sec:not(.filtrat) .fila { display: contents; }
-  .obres-graella-sec:not(.filtrat) .pc { margin: 0 0 8px; }
-  .obres-graella-sec:not(.filtrat) .pc-obre img { aspect-ratio: var(--enq, 1); object-fit: cover; object-position: var(--pos, center); }
-  #obra-nova { --enq: .75; } #reformes { --enq: .6; } #casa-unifamiliar { --enq: 1; }
-  #mas-palou { --enq: .8; } #piscines { --enq: .8; } #masies { --enq: 1; }
-  #explotacions { --enq: 1; --pos: 50% 85%; } #paviments { --enq: 1.1; --pos: 50% 70%; } #murs { --enq: .9; --pos: 40% 90%; }
-  #masies { --pos: 75% 50%; } #obra-nova { --pos: 30% 50%; }
+  .obres-graella-sec:not(.filtrat) .pc { margin: 0; grid-row: span var(--s, 21); }
+  .obres-graella-sec:not(.filtrat) .pc-obre { height: calc(100% - var(--u)); }
+  .obres-graella-sec:not(.filtrat) .pc-obre img { height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--pos, center); }
+  #obra-nova { --pos: 80% 50%; } #reformes { --s: 34; } #mas-palou { --s: 26; } #piscines { --s: 26; }
+  #masies { --pos: 75% 50%; } #paviments { --s: 19; --pos: 50% 70%; } #murs { --s: 23; --pos: 40% 90%; }
+  #explotacions { order: 1; --pos: 50% 85%; } /* la de pagès, l'última */
 }
 @media (min-width: 1600px) { .fila { gap: calc(14px * var(--k)); margin-bottom: calc(14px * var(--k)); } }
 
