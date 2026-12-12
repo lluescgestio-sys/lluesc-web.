@@ -192,10 +192,23 @@
     marca();
     window.addEventListener("scroll", marca, { passive: true });
   }
-  // Serveis: tota la targeta porta a les seves obres, no només «Veure →»
-  document.querySelectorAll(".servei").forEach(function (s) {
+  // Serveis: tota la targeta porta a les seves obres; al mòbil (acordió) el primer toc només l'obre
+  var serveis = document.querySelectorAll(".servei"), mobil = window.matchMedia("(max-width: 760px)"), obert = -1, tram = -1;
+  var obre = function (n) { if (n === obert) return; obert = n; serveis.forEach(function (s, i) { s.classList.toggle("obert", i === n); }); };
+  serveis.forEach(function (s, n) {
     var a = s.querySelector(".servei-link");
-    if (a) s.addEventListener("click", function (e) { if (!e.target.closest("a")) a.click(); });
+    if (a) s.addEventListener("click", function (e) { if (e.target.closest("a")) return; if (mobil.matches && n !== obert) obre(n); else a.click(); });
   });
+  // al mòbil, mentre baixes s'obre la targeta del tram de la llista que és al mig de la pantalla
+  var llista = document.querySelector(".serveis");
+  if (llista && serveis.length) {
+    var segueix = function () {
+      if (!mobil.matches) return;
+      var r = llista.getBoundingClientRect(), p = (innerHeight / 2 - r.top) / r.height, n = Math.floor(p * serveis.length);
+      if (p > 0 && p < 1 && n !== tram) { tram = n; obre(n); }
+    };
+    obre(0); segueix();
+    window.addEventListener("scroll", segueix, { passive: true });
+  }
   document.addEventListener("touchstart", function () {}, { passive: true }); // perquè l’iPhone pinti els botons en tocar-los (:active)
 })();
