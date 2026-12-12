@@ -453,7 +453,8 @@ html.amb-entrada .entrada { display: grid; place-items: center; position: fixed;
 @media (max-width: 640px) {
   .pc { margin-bottom: 10px; }
   .pc-txt { left: 12px; right: 12px; bottom: 10px; }
-  .pc-tit { font-size: 12px; }
+  .pc-tit { font-size: 11px; }
+  .pc-tag { font-size: 8px; letter-spacing: .08em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* fotos petites del mosaic */
   
 }
 @media (min-width: 1600px) {
@@ -508,7 +509,7 @@ html.car-obert { overflow: hidden; }
 .fila .pc { flex: var(--r) 1 0; min-width: 0; margin: 0; }
 .pc-quadre .pc-obre img { aspect-ratio: 1.5; object-fit: cover; }
 @media (max-width: 640px) { .pc-quadre .pc-obre img { aspect-ratio: 1; } }
-@media (max-width: 640px) { .fila { flex-direction: column; gap: 10px; margin-bottom: 10px; } }
+@media (max-width: 640px) { .fila { gap: 8px; margin-bottom: 8px; } } /* mosaic com a l'ordinador */
 @media (min-width: 1600px) { .fila { gap: calc(14px * var(--k)); margin-bottom: calc(14px * var(--k)); } }
 
 /* Portada al mòbil: el vídeo vertical del dron ocupa tota la pantalla, en lloc de la casa que es construeix */
@@ -589,7 +590,7 @@ html.car-obert { overflow: hidden; }
 .pc-obre picture { display: contents; }
 @media (max-width: 640px) {
   .obres-graella-sec.filtrat { --g: 10px; }
-  .filtrat .pc, .filtrat .pc.sol { width: 100%; max-width: none; }
+  .filtrat .pc.sol { max-width: none; }
 }
 
 
