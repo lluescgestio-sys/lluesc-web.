@@ -158,9 +158,13 @@
     });
     botons.forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-f") === t ? "true" : "false"); });
   }
+  var obreF = document.querySelector(".filtres-obre");
+  var mostraFiltres = function (o) { obreF.parentNode.classList.toggle("obert", o); obreF.setAttribute("aria-expanded", String(o)); };
+  if (obreF) obreF.addEventListener("click", function () { mostraFiltres(obreF.getAttribute("aria-expanded") !== "true"); });
   botons.forEach(function (b) {
     b.addEventListener("click", function (e) {
       e.preventDefault();
+      if (obreF) mostraFiltres(false);
       var t = b.getAttribute("data-f");
       filtra(t);
       if (history.replaceState) history.replaceState(null, "", t ? "?tipus=" + t : location.pathname);

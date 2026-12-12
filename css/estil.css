@@ -577,6 +577,13 @@ html.car-obert { overflow: hidden; }
 .filtres { width: calc(100% - 2 * max(20px, 5vw)); margin: 0 auto 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .filtres a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.3); color: var(--blanc); text-decoration: none; font-weight: 500; font-size: 14px; transition: background-color .2s, color .2s, border-color .2s; }
 .filtres a:hover { border-color: var(--blanc); }
+/* al mòbil només es veu la categoria triada; el botó de filtres mostra les altres */
+.filtres-obre { display: none; }
+@media (max-width: 760px) {
+  .filtres-obre { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.3); background: none; color: var(--blanc); cursor: pointer; }
+  .filtres-obre[aria-expanded="true"] { background: var(--blanc); border-color: var(--blanc); color: var(--negre); }
+  .filtres:not(.obert) a:not([aria-current="true"]) { display: none; }
+}
 .filtres a[aria-current="true"] { background: var(--blanc); border-color: var(--blanc); color: var(--negre); }
 /* Obres filtrades: files que omplen tot l'ample sense retallar. El JS (album.js) dona a cada obra --fr (format real de la foto), --f (la seva part de la fila) i --k1 (quants espais hi ha a la fila) */
 .obres-graella-sec.filtrat { --g: 14px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--g); padding-inline: max(20px, 5vw); }
