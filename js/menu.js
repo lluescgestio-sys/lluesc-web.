@@ -221,10 +221,14 @@ window.guia = function(pare, text, classe) {
   // al mòbil, mentre baixes s'obre la targeta del tram de la llista que és al mig de la pantalla
   var llista = document.querySelector(".serveis");
   if (llista && serveis.length) {
+    var ocupat = false;
     var segueix = function () {
-      if (!mobil.matches) return;
+      if (!mobil.matches || ocupat) return;
       var r = llista.getBoundingClientRect(), p = (innerHeight / 2 - r.top) / r.height, n = Math.floor(p * serveis.length);
-      if (p > 0 && p < 1 && n !== tram) { tram = n; obre(n); }
+      if (!(p > 0 && p < 1) || n === tram) return;
+      // un sol canvi alhora: si se'n fan més mentre l'anterior s'anima, la llista s'encongeix i la pàgina salta
+      tram = n; obre(n); ocupat = true;
+      setTimeout(function () { ocupat = false; segueix(); }, 560);
     };
     obre(0); segueix();
     window.addEventListener("scroll", segueix, { passive: true });
