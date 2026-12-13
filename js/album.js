@@ -27,9 +27,13 @@
       var v = f.querySelector("video"), im = f.querySelector("img"), cap = f.querySelector("figcaption");
       var b = cap && cap.querySelector("b");
       var text = cap ? cap.textContent.replace(b ? b.textContent : "", "").trim() : "";
+      // un vídeo pot tenir la versió vertical per al mòbil (data-mobil, data-mobil-poster)
+      if (v && v.hasAttribute("data-mobil") && matchMedia("(max-width: 640px)").matches) return { video: v.getAttribute("data-mobil"), poster: v.getAttribute("data-mobil-poster"),
+        alt: v.getAttribute("aria-label"), etiqueta: b ? b.textContent : "", classe: b ? b.className : "", text: text, vertical: true };
       return { video: v ? v.getAttribute("src") : null, poster: v ? v.getAttribute("poster") : null,
         src: im ? im.getAttribute("src") : null, alt: im ? im.alt : (v ? v.getAttribute("aria-label") : ""),
-        etiqueta: b ? b.textContent : "", classe: b ? b.className : "", text: text };
+        etiqueta: b ? b.textContent : "", classe: b ? b.className : "", text: text,
+        vertical: +(v || im).getAttribute("height") > +(v || im).getAttribute("width") };
     });
   }
 
@@ -58,6 +62,8 @@
 
   function obre(card, desdeHash) {
     fotos = llegeix(card);
+    // al mòbil, primer les verticals (omplen la pantalla); dins de cada grup es manté l'ordre
+    if (matchMedia("(max-width: 640px)").matches) fotos = fotos.filter(function (f) { return f.vertical; }).concat(fotos.filter(function (f) { return !f.vertical; }));
     if (!fotos.length) return;
     obridor = card.querySelector(".pc-obre");
     tagEl.textContent = card.querySelector(".pc-tag").textContent;
