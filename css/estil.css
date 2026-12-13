@@ -520,7 +520,7 @@ html.car-obert { overflow: hidden; }
   .obres-graella-sec:not(.filtrat) .pc { margin: 0; grid-row: span var(--s, 21); }
   .obres-graella-sec:not(.filtrat) .pc-obre { height: calc(100% - var(--u)); }
   .obres-graella-sec:not(.filtrat) .pc-obre img { height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--pos, center); }
-  #obra-nova { --s: 28; } #reformes { --s: 34; } #mas-palou { --s: 32; } #piscines { --s: 26; }
+  #obra-nova { --s: 34; } #reformes { --s: 34; } #mas-palou { --s: 32; } #piscines { --s: 26; }
   #masies { --s: 28; } #paviments { --s: 19; --pos: 50% 70%; } #murs { --s: 23; --pos: 40% 90%; }
   #explotacions { order: 1; --pos: 50% 85%; } /* la de pagès, l'última */
 }
