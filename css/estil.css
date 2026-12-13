@@ -504,7 +504,7 @@ html.car-obert { overflow: hidden; }
 
 
 .car-desc { margin: 6px auto 0; max-width: 70ch; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.72); }
-@media (max-width: 640px) { .car-desc { font-size: 12px; } }
+@media (max-width: 640px) { .car-desc { display: none; } }
 
 /* Files de la graella: l amplada de cada obra és proporcional al format de la foto (--r), així totes fan la mateixa alçada sense retallar */
 .fila { width: calc(100% - 2 * max(20px, 5vw)); margin: 0 auto 14px; display: flex; gap: 14px; }
@@ -520,8 +520,8 @@ html.car-obert { overflow: hidden; }
   .obres-graella-sec:not(.filtrat) .pc { margin: 0; grid-row: span var(--s, 21); }
   .obres-graella-sec:not(.filtrat) .pc-obre { height: calc(100% - var(--u)); }
   .obres-graella-sec:not(.filtrat) .pc-obre img { height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--pos, center); }
-  #obra-nova { --pos: 80% 50%; } #reformes { --s: 34; } #mas-palou { --s: 26; } #piscines { --s: 26; }
-  #masies { --pos: 75% 50%; } #paviments { --s: 19; --pos: 50% 70%; } #murs { --s: 23; --pos: 40% 90%; }
+  #obra-nova { --s: 28; } #reformes { --s: 34; } #mas-palou { --s: 32; } #piscines { --s: 26; }
+  #masies { --s: 28; } #paviments { --s: 19; --pos: 50% 70%; } #murs { --s: 23; --pos: 40% 90%; }
   #explotacions { order: 1; --pos: 50% 85%; } /* la de pagès, l'última */
 }
 @media (min-width: 1600px) { .fila { gap: calc(14px * var(--k)); margin-bottom: calc(14px * var(--k)); } }
