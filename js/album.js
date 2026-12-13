@@ -24,21 +24,7 @@
   var puntsEl = box.querySelector(".car-punts");
   var fotos = [], i = 0, obridor = null;
 
-  // guia de la primera vegada (com l'Instagram): una mà que toca o llisca, amb una paraula; només al mòbil
-  var mobil = matchMedia("(max-width: 640px)");
-  function primeraVegada(clau) {
-    try { if (localStorage.getItem(clau)) return false; localStorage.setItem(clau, "1"); return true; } catch (e) { return false; }
-  }
-  function guia(pare, text, classe) {
-    var g = document.createElement("div");
-    g.className = "guia " + classe;
-    g.setAttribute("aria-hidden", "true");
-    g.innerHTML = '<i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>' + text + "</span>";
-    pare.appendChild(g);
-    var treu = function () { if (g.parentNode) g.parentNode.removeChild(g); document.removeEventListener("touchstart", treu); };
-    setTimeout(treu, 3400);
-    setTimeout(function () { document.addEventListener("touchstart", treu, { passive: true }); }, 300);
-  }
+  var mobil = matchMedia("(max-width: 640px)"), primeraVegada = window.primeraVegada, guia = window.guia; // a menu.js
 
   function llegeix(card) {
     return [].map.call(card.querySelectorAll(".album figure"), function (f) {
