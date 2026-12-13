@@ -299,7 +299,7 @@ footer .peu-marca .c { fill: var(--detall); }
   .top.open #nav a:nth-child(5) { animation-delay: .24s; }
   .hero .wrap, .qui, .contacte { grid-template-columns: 1fr; }
   .hero .wrap { min-height: 620px; max-height: none; gap: 50px; align-content: end; }
-  .hero-img::after { background: linear-gradient(180deg, rgba(30,30,28,.12) 0%, rgba(30,30,28,.3) 40%, rgba(30,30,28,.85) 100%); }
+  .hero-img::after { background: linear-gradient(180deg, rgba(30,30,28,.25) 0%, rgba(30,30,28,.45) 35%, rgba(30,30,28,.9) 100%); }
   .hero-badge { display: none; }
   .facts .wrap { grid-template-columns: 1fr 1fr; }
   .facts .nomes-mobil { display: block; }

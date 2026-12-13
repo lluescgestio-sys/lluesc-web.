@@ -129,6 +129,8 @@
   // portada: vídeo de l'obra a la casa acabada (vertical al mòbil, horitzontal a l'ordinador); amb el moviment reduït, foto fixa
   var hs = document.getElementById("hero-scroll"), vid = document.getElementById("hero-video");
   var calma = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // els vídeos (portada i presentació) es trien en carregar: si la finestra passa de mòbil a ordinador o al revés, es torna a carregar
+  if (hs && window.matchMedia) matchMedia("(max-width: 760px)").addEventListener("change", function () { location.reload(); });
   if (hs && vid && !calma) {
     var mobil = window.matchMedia && matchMedia("(max-width: 760px)").matches;
     if (!mobil) { vid.poster = vid.getAttribute("data-poster-pc"); hs.classList.add("amb-video"); }
