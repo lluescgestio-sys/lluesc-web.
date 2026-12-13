@@ -77,6 +77,8 @@
   var fv = document.querySelector(".film-video");
   if (fv) {
     var fBarra = document.querySelector(".film-barra i"), fTorna = document.querySelector(".film-torna"), fCarregat = false;
+    // al mòbil, la versió vertical
+    if (fv.hasAttribute("data-src-mobil") && matchMedia("(max-width: 760px)").matches) { fv.setAttribute("data-src", fv.getAttribute("data-src-mobil")); fv.poster = fv.getAttribute("data-poster-mobil"); fv.classList.add("vertical"); }
     var fCarrega = function () { if (!fCarregat) { fv.preload = "auto"; fv.src = fv.getAttribute("data-src"); fCarregat = true; } };
     // es comença a baixar mitja pantalla abans d'arribar-hi (al mòbil, una sencera ja el baixaria en obrir la web), perquè a l'iPhone no s'hagi d'esperar
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { fCarrega(); o.disconnect(); } }, { rootMargin: "50% 0px" }).observe(fv);
