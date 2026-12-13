@@ -292,6 +292,7 @@ footer .peu-marca .c { fill: var(--detall); }
   .top.open::before { background: var(--negre); border-color: rgba(255,255,255,.12); }
   .top.open #nav { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; position: fixed; top: 68px; left: 0; right: 0; bottom: 0; overflow-y: auto; background: var(--negre); padding: 36px max(20px, 5vw); }
   .top.open #nav a::before { top: 7px; }
+  .top.open #nav a.tocat::before { clip-path: inset(0 0 0 0); transition-duration: .22s; } /* en tocar-lo, la teulada sencera i ràpida */
   .top.open #nav a { --ratlla: var(--detall); color: var(--blanc); padding: 18px 0 10px; font: 400 30px/1.1 var(--tit); background: none; opacity: 0; animation: menu-entra .45s cubic-bezier(.2,.7,.3,1) forwards; }
   .top.open #nav a:nth-child(2) { animation-delay: .06s; }
   .top.open #nav a:nth-child(3) { animation-delay: .12s; }

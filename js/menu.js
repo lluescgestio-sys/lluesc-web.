@@ -197,7 +197,16 @@ window.guia = function(pare, text, classe) {
   });
   // tanca el menú en triar una secció de la mateixa pàgina
   document.querySelectorAll("#nav a").forEach(function (a) {
-    a.addEventListener("click", function () { top.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+    a.addEventListener("click", function (e) {
+      // al mòbil (menú obert) primer es dibuixa la teulada sencera i després s'hi va; si no, el canvi de pàgina la talla
+      if (top.classList.contains("open") && !a.classList.contains("tocat")) {
+        e.preventDefault();
+        a.classList.add("tocat");
+        setTimeout(function () { a.click(); a.classList.remove("tocat"); }, 260);
+        return;
+      }
+      top.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+    });
   });
   // portada: en baixar, el menú marca l'apartat on ets (Inici, Serveis, Obres recents, Nosaltres)
   var nav = document.getElementById("nav"), apartats = [["/", null], ["/#serveis", "serveis"], ["obres", "hscroll"], ["/#qui-som", "qui-som"]];
