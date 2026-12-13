@@ -15,11 +15,13 @@
     '<div class="car-escena"><button type="button" class="car-btn car-ant" aria-label="Foto anterior">←</button>' +
     '<div class="car-media"></div>' +
     '<button type="button" class="car-btn car-seg" aria-label="Foto següent">→</button></div>' +
+    '<div class="car-punts" aria-hidden="true"></div>' + // al mòbil, en lloc de les fletxes: un punt per foto i una fletxa que convida a lliscar
     '<div class="car-peu"><p class="car-text"></p><p class="car-num"></p></div>';
   document.body.appendChild(box);
 
   var media = box.querySelector(".car-media"), tagEl = box.querySelector(".car-tag"), titEl = box.querySelector(".car-tit");
   var descEl = box.querySelector(".car-desc"), textEl = box.querySelector(".car-text"), numEl = box.querySelector(".car-num");
+  var puntsEl = box.querySelector(".car-punts");
   var fotos = [], i = 0, obridor = null;
 
   function llegeix(card) {
@@ -55,6 +57,7 @@
     if (f.etiqueta) { var b = document.createElement("b"); b.className = f.classe; b.textContent = f.etiqueta; textEl.appendChild(b); }
     textEl.appendChild(document.createTextNode(f.text));
     numEl.textContent = (i + 1) + " / " + fotos.length;
+    puntsEl.innerHTML = fotos.map(function (x, k) { return k === i ? '<i class="ara"></i>' : "<i></i>"; }).join("") + "<b>→</b>";
     // precarrega la següent
     var s = fotos[(i + 1) % fotos.length];
     if (s && s.src) { var pre = new Image(); pre.src = s.src; }
@@ -74,6 +77,8 @@
     box.hidden = false;
     document.documentElement.classList.add("car-obert");
     mostra(0);
+    // el primer àlbum que s'obre, la foto fa una petita estirada cap a l'esquerra: avisa que es pot lliscar
+    try { if (!sessionStorage.getItem("car-avisat")) { sessionStorage.setItem("car-avisat", "1"); media.classList.add("avisa"); setTimeout(function () { media.classList.remove("avisa"); }, 1600); } } catch (e) {}
     box.querySelector(".car-tanca").focus();
     if (!desdeHash && history.pushState) history.pushState({ car: 1 }, "", "#" + card.id); // el botó enrere tanca l'àlbum
   }

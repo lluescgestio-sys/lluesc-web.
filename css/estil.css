@@ -471,7 +471,8 @@ html.amb-entrada .entrada { display: grid; place-items: center; position: fixed;
 
 /* Carrusel de fotos d'una obra */
 html.car-obert { overflow: hidden; }
-.car { position: fixed; inset: 0; z-index: 300; background: rgba(18,18,17,.97); color: var(--blanc); display: grid; grid-template-rows: auto 1fr auto; touch-action: manipulation; }
+.car { position: fixed; inset: 0; z-index: 300; background: rgba(18,18,17,.97); color: var(--blanc); display: grid; grid-template-rows: auto 1fr auto auto; touch-action: manipulation; }
+.car-punts { display: none; }
 .car[hidden] { display: none; }
 .car-cap { display: grid; grid-template-columns: 44px 1fr 44px; align-items: start; gap: 10px; text-align: center; padding: calc(18px + env(safe-area-inset-top, 0px)) max(20px, 5vw) 10px; }
 .car-tag { margin: 0 0 4px; font: 400 10px var(--tit); letter-spacing: .16em; text-transform: uppercase; color: var(--detall); }
@@ -495,7 +496,12 @@ html.car-obert { overflow: hidden; }
 .car-num { margin: 0; font: 400 12px var(--tit); letter-spacing: .1em; color: rgba(255,255,255,.65); white-space: nowrap; }
 @media (max-width: 640px) {
   .car-escena { padding: 0; }
-  .car-btn { width: 44px; height: 44px; top: auto; bottom: 8px; transform: none; }
+  .car-btn { display: none; } /* al mòbil es llisca amb el dit: punts en lloc de fletxes */
+  .car-punts { display: flex; justify-content: center; align-items: center; gap: 7px; padding: 14px 20px 0; }
+  .car-punts i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s; }
+  .car-punts i.ara { background: var(--groc); transform: scale(1.35); }
+  .car-punts b { margin-left: 6px; font: 400 15px/1 var(--tit); color: rgba(255,255,255,.75); animation: punts-fletxa 1.6s ease-in-out infinite; }
+  .car-media.avisa { animation: car-avisa 1s .4s cubic-bezier(.3,.7,.3,1); }
 }
 
 
@@ -508,6 +514,9 @@ html.car-obert { overflow: hidden; }
 
 .car-desc { margin: 6px auto 0; max-width: 70ch; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.72); }
 @media (max-width: 640px) { .car-desc { display: none; } }
+@keyframes punts-fletxa { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes car-avisa { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(-36px); } }
+@media (prefers-reduced-motion: reduce) { .car-punts b, .car-media.avisa { animation: none; } }
 
 /* Files de la graella: l amplada de cada obra és proporcional al format de la foto (--r), així totes fan la mateixa alçada sense retallar */
 .fila { width: calc(100% - 2 * max(20px, 5vw)); margin: 0 auto 14px; display: flex; gap: 14px; }
