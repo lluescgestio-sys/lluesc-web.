@@ -496,7 +496,7 @@ html.car-obert { overflow: hidden; }
 .car-num { margin: 0; font: 400 12px var(--tit); letter-spacing: .1em; color: rgba(255,255,255,.65); white-space: nowrap; }
 @media (max-width: 640px) {
   .car-escena { padding: 0; }
-  .car-btn { display: none; } /* al mòbil es llisca amb el dit: punts en lloc de fletxes */
+  .car-btn, .car-num { display: none; } /* al mòbil es llisca amb el dit: punts en lloc de fletxes i del comptador */
   .car-punts { display: flex; justify-content: center; align-items: center; gap: 7px; padding: 14px 20px 0; }
   .car-punts i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s; }
   .car-punts i.ara { background: var(--groc); transform: scale(1.35); }
