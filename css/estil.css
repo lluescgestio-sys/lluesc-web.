@@ -516,7 +516,21 @@ html.car-obert { overflow: hidden; }
 @media (max-width: 640px) { .car-desc { display: none; } }
 @keyframes punts-fletxa { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 @keyframes car-avisa { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(-36px); } }
-@media (prefers-reduced-motion: reduce) { .car-punts b, .car-media.avisa { animation: none; } }
+/* guia de la primera vegada: mà + paraula (Toca / Llisca) */
+.guia { position: absolute; z-index: 2; left: 50%; top: 50%; width: 120px; margin: -60px 0 0 -60px; display: flex; flex-direction: column; align-items: center; color: var(--blanc); pointer-events: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.55)); animation: guia-surt 3.4s ease forwards; }
+.guia svg { width: 52px; height: 52px; }
+.guia span { margin-top: 6px; font: 500 13px var(--tit); letter-spacing: .14em; text-transform: uppercase; }
+.guia i { position: absolute; top: 2px; left: 50%; width: 34px; height: 34px; margin-left: -24px; border: 2px solid var(--blanc); border-radius: 50%; opacity: 0; }
+.guia-toca svg { animation: guia-toc 1.2s .3s ease-in-out 2; }
+.guia-toca i { animation: guia-cercle 1.2s .3s ease-out 2; }
+.guia-llisca svg { animation: guia-llisca 1.4s .3s ease-in-out 2; }
+.guia-llisca i { display: none; }
+@media (min-width: 641px) { .guia { display: none; } }
+@keyframes guia-surt { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes guia-toc { 0%, 100% { transform: scale(1); } 40% { transform: scale(.86) translateY(3px); } }
+@keyframes guia-cercle { 0%, 30% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes guia-llisca { 0% { transform: translateX(34px); } 70%, 100% { transform: translateX(-34px); } }
+@media (prefers-reduced-motion: reduce) { .car-punts b, .car-media.avisa, .guia svg, .guia i { animation: none; } }
 
 /* Files de la graella: l amplada de cada obra és proporcional al format de la foto (--r), així totes fan la mateixa alçada sense retallar */
 .fila { width: calc(100% - 2 * max(20px, 5vw)); margin: 0 auto 14px; display: flex; gap: 14px; }
