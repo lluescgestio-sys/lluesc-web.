@@ -67,8 +67,10 @@
 
   function obre(card, desdeHash) {
     fotos = llegeix(card);
-    // al mòbil, primer les verticals (omplen la pantalla); dins de cada grup es manté l'ordre
-    if (matchMedia("(max-width: 640px)").matches) fotos = fotos.filter(function (f) { return f.vertical; }).concat(fotos.filter(function (f) { return !f.vertical; }));
+    // ordre de tots els àlbums: Acabat, Procés, Projecte. Al mòbil, dins de cada grup, primer les verticals (omplen la pantalla)
+    var grup = { "Procés": 1, "Projecte": 2 }, estret = matchMedia("(max-width: 640px)").matches;
+    var pes = function (f) { return (grup[f.etiqueta.trim()] || 0) * 2 + (estret && !f.vertical ? 1 : 0); };
+    fotos.sort(function (a, b) { return pes(a) - pes(b); });
     if (!fotos.length) return;
     obridor = card.querySelector(".pc-obre");
     tagEl.textContent = card.querySelector(".pc-tag").textContent;
@@ -128,7 +130,11 @@
 
   // lliscar amb el dit
   var x0 = null;
-  media.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  media.addEventListener("touchstart", function (e) {
+    // no és per canviar de foto: dos dits (zoom) o el dit a la barra de temps del vídeo (a baix)
+    var t = e.touches[0], barra = e.target.tagName === "VIDEO" && t.clientY > e.target.getBoundingClientRect().bottom - 60;
+    x0 = e.touches.length > 1 || barra ? null : t.clientX;
+  }, { passive: true });
   media.addEventListener("touchend", function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;

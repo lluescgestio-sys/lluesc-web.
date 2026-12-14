@@ -29,6 +29,48 @@ window.guia = function(pare, text, classe) {
   window.addEventListener("pageshow", function (e) { if (e.persisted) anarInici(); });
 })();
 
+// Menú i capçalera, en un bloc propi i el primer: si falla una animació o un vídeo, el menú continua funcionant
+(function () {
+  var top = document.getElementById("top"), btn = document.getElementById("menu-btn");
+  if (!top || !btn) return;
+  // barra transparent a dalt de tot; en baixar apareix el fons blanc
+  function transp() {
+    top.classList.toggle("transp", window.scrollY < 40 && !top.classList.contains("open"));
+  }
+  transp();
+  window.addEventListener("scroll", transp, { passive: true });
+  btn.addEventListener("click", function () {
+    var open = top.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    transp();
+  });
+  // tanca el menú en triar una secció de la mateixa pàgina
+  document.querySelectorAll("#nav a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      // al mòbil (menú obert) primer es dibuixa la teulada sencera i després s'hi va; si no, el canvi de pàgina la talla
+      if (top.classList.contains("open") && !a.classList.contains("tocat")) {
+        e.preventDefault();
+        a.classList.add("tocat");
+        setTimeout(function () { a.click(); a.classList.remove("tocat"); }, 260);
+        return;
+      }
+      top.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+    });
+  });
+  // portada: en baixar, el menú marca l'apartat on ets (Inici, Serveis, Obres recents, Nosaltres)
+  var nav = document.getElementById("nav"), apartats = [["/", null], ["/#serveis", "serveis"], ["obres", "hscroll"], ["/#qui-som", "qui-som"]];
+  if (nav && document.getElementById("serveis")) {
+    apartats = apartats.map(function (t) { return { a: nav.querySelector('a[href="' + t[0] + '"]'), s: t[1] && document.getElementById(t[1]) }; }).filter(function (t) { return t.a; });
+    var marca = function () {
+      var ara = apartats[0];
+      apartats.forEach(function (t) { if (t.s && t.s.getBoundingClientRect().top < innerHeight * 0.4) ara = t; });
+      apartats.forEach(function (t) { if (t === ara) t.a.setAttribute("aria-current", t.s ? "location" : "page"); else t.a.removeAttribute("aria-current"); });
+    };
+    marca();
+    window.addEventListener("scroll", marca, { passive: true });
+  }
+})();
+
 (function () {
   // sense moviment automàtic per a qui ho té desactivat al sistema
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -144,11 +186,10 @@ window.guia = function(pare, text, classe) {
   // portada: vídeo de l'obra a la casa acabada (vertical al mòbil, horitzontal a l'ordinador); amb el moviment reduït, foto fixa
   var hs = document.getElementById("hero-scroll"), vid = document.getElementById("hero-video");
   var calma = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // els vídeos (portada i presentació) es trien en carregar: si la finestra passa de mòbil a ordinador o al revés, es torna a carregar
-  if (hs && window.matchMedia) matchMedia("(max-width: 760px)").addEventListener("change", function () { location.reload(); });
   if (hs && vid && !calma) {
     var mobil = window.matchMedia && matchMedia("(max-width: 760px)").matches;
-    if (!mobil) { vid.poster = vid.getAttribute("data-poster-pc"); hs.classList.add("amb-video"); }
+    if (!mobil) vid.poster = vid.getAttribute("data-poster-pc");
+    hs.classList.add("amb-video"); // també al mòbil: en girar-lo no ha de desaparèixer el vídeo
     vid.muted = true;
     vid.setAttribute("autoplay", "");
     vid.preload = "auto";
@@ -181,44 +222,6 @@ window.guia = function(pare, text, classe) {
     vid.addEventListener("playing", function () {
       ["touchend", "click"].forEach(function (ev) { document.removeEventListener(ev, toc); });
     });
-  }
-  var top = document.getElementById("top"), btn = document.getElementById("menu-btn");
-  if (!top || !btn) return;
-  // barra transparent a dalt de tot; en baixar apareix el fons blanc
-  function transp() {
-    top.classList.toggle("transp", window.scrollY < 40 && !top.classList.contains("open"));
-  }
-  transp();
-  window.addEventListener("scroll", transp, { passive: true });
-  btn.addEventListener("click", function () {
-    var open = top.classList.toggle("open");
-    btn.setAttribute("aria-expanded", String(open));
-    transp();
-  });
-  // tanca el menú en triar una secció de la mateixa pàgina
-  document.querySelectorAll("#nav a").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      // al mòbil (menú obert) primer es dibuixa la teulada sencera i després s'hi va; si no, el canvi de pàgina la talla
-      if (top.classList.contains("open") && !a.classList.contains("tocat")) {
-        e.preventDefault();
-        a.classList.add("tocat");
-        setTimeout(function () { a.click(); a.classList.remove("tocat"); }, 260);
-        return;
-      }
-      top.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
-    });
-  });
-  // portada: en baixar, el menú marca l'apartat on ets (Inici, Serveis, Obres recents, Nosaltres)
-  var nav = document.getElementById("nav"), apartats = [["/", null], ["/#serveis", "serveis"], ["obres", "hscroll"], ["/#qui-som", "qui-som"]];
-  if (nav && document.getElementById("serveis")) {
-    apartats = apartats.map(function (t) { return { a: nav.querySelector('a[href="' + t[0] + '"]'), s: t[1] && document.getElementById(t[1]) }; }).filter(function (t) { return t.a; });
-    var marca = function () {
-      var ara = apartats[0];
-      apartats.forEach(function (t) { if (t.s && t.s.getBoundingClientRect().top < innerHeight * 0.4) ara = t; });
-      apartats.forEach(function (t) { if (t === ara) t.a.setAttribute("aria-current", t.s ? "location" : "page"); else t.a.removeAttribute("aria-current"); });
-    };
-    marca();
-    window.addEventListener("scroll", marca, { passive: true });
   }
   // Serveis: tota la targeta porta a les seves obres; al mòbil (acordió) el primer toc només l'obre
   var serveis = document.querySelectorAll(".servei"), mobil = window.matchMedia("(max-width: 760px)"), obert = -1, tram = -1;

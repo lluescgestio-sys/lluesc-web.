@@ -44,9 +44,6 @@ p { margin: 0 0 1em; }
 /* Botons */
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border: 2px solid var(--negre); background: var(--negre); color: var(--blanc); font-weight: 600; font-size: 15px; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .btn:hover { background: var(--groc); border-color: var(--groc); color: var(--blanc); }
-.btn.groc { background: var(--groc); border-color: var(--groc); color: var(--blanc); }
-.btn.groc:hover { background: var(--negre); border-color: var(--negre); }
-.on-dark .btn.groc:hover { background: var(--blanc); border-color: var(--blanc); color: var(--negre); }
 .btn.line { background: transparent; color: var(--negre); }
 .btn.line:hover { background: var(--negre); color: var(--blanc); border-color: var(--negre); }
 .on-dark .btn.line { color: var(--blanc); border-color: rgba(255,255,255,.5); }
@@ -76,9 +73,7 @@ html { scroll-padding-top: 68px; }
 .top .wrap { display: flex; align-items: center; gap: 30px; height: 68px; }
 .logo { height: 46px; color: inherit; flex: none; }
 #nav { display: flex; gap: 30px; margin-left: auto; }
-#nav a { --ratlla: var(--groc); text-decoration: none; font-weight: 500; font-size: 15px; padding: 6px 0 8px; background: linear-gradient(var(--ratlla), var(--ratlla)) no-repeat right bottom / 0 2px; transition: background-size .35s cubic-bezier(.65, 0, .35, 1); }
-#nav a:hover, #nav a:focus-visible, #nav a[aria-current="page"] { background-position: left bottom; background-size: 100% 2px; }
-@media (prefers-reduced-motion: reduce) { #nav a { transition: none; } }
+#nav a { --ratlla: var(--groc); text-decoration: none; font-weight: 500; font-size: 15px; padding: 6px 0 8px; }
 /* menú: en lloc de la ratlla de sota, la teulada dels subtítols a sobre, que es dibuixa d'esquerra a dreta */
 #nav a { position: relative; background: none; }
 #nav a:not([href="contacte"])::before, .top.open #nav a[href="contacte"]::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 8px; background: var(--ratlla); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 50,1 99,7' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 50,1 99,7' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .35s cubic-bezier(.65, 0, .35, 1); }
@@ -175,7 +170,7 @@ html { scroll-padding-top: 68px; }
 .film-marc { position: relative; overflow: hidden; border-radius: 6px; background: var(--groc); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
 .film-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 /* mòbil: vídeo vertical sencer (sense retallar), prou petit perquè el títol i el subtítol es llegeixin a sobre */
-.film-marc:has(.vertical) { width: min(100%, calc((100svh - 230px) * 9 / 16)); margin-inline: auto; box-shadow: none; }
+.film-marc:has(.vertical) { width: min(100%, max(200px, calc((100svh - 230px) * 9 / 16))); margin-inline: auto; box-shadow: none; }
 .film-video.vertical { aspect-ratio: 9 / 16; }
 .film-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.2); }
 .film-barra i { display: block; height: 100%; background: var(--groc); transform-origin: left; transform: scaleX(0); }
@@ -433,7 +428,7 @@ html.amb-entrada .entrada { display: grid; place-items: center; position: fixed;
 }
 
 /* Barra de dalt: logo i menú sempre als extrems de la pantalla, també als monitors grans */
-.top .wrap, .top .wrap { width: calc(100% - 2 * max(20px, 5vw)); max-width: none; }
+.top .wrap { width: calc(100% - 2 * max(20px, 5vw)); max-width: none; }
 
 /* A l'ordinador (ratolí), el menú sempre obert encara que la finestra sigui estreta; el botó «Menú» queda per a mòbil i tauleta */
 @media (min-width: 700px) and (max-width: 1020px) and (hover: hover) and (pointer: fine) {
@@ -506,10 +501,8 @@ html.car-obert { overflow: hidden; }
 }
 
 
-@media (max-width: 640px) {  .pc-gran .pc-obre img { aspect-ratio: 4 / 3; }  }
 
 
-.pc-gran .pc-obre img { aspect-ratio: auto; }
 
 
 
