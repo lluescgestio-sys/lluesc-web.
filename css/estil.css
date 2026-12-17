@@ -647,7 +647,7 @@ html.car-obert { overflow: hidden; }
 }
 
 
-/* Portada al mòbil: Qui som separa el vídeo del dron del de «40 anys construint» */
+/* Portada al mòbil: Qui som separa el vídeo del dron del de «40 anys de passió» */
 @media (max-width: 760px) {
   main:has(> .hero-scroll) { display: flex; flex-direction: column; }
   main > .hero-scroll { order: -2; }
