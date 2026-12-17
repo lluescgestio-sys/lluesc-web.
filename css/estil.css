@@ -160,11 +160,11 @@ html { scroll-padding-top: 68px; }
 /* franja del vídeo de presentació: sempre horitzontal, perquè al mòbil no ocupi tota la pantalla */
 .film { background: var(--negre); color: var(--blanc); }
 .sec.film { padding-block: clamp(48px, 5vw, 72px); }
-.film .wrap { display: grid; grid-template-columns: 1fr 1.45fr; gap: 56px; align-items: center; }
+.film .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
 .film .h2 { color: var(--blanc); }
 .film .eyebrow { color: rgba(255,255,255,.7); }
 .film .lead { color: rgba(255,255,255,.75); margin: 16px 0 0; }
-.film-mira { margin-top: 22px; font: 500 15px var(--text, inherit); color: var(--blanc); display: inline-flex; gap: 10px; align-items: center; }
+.film-mira { margin-top: 38px; font: 500 15px var(--text, inherit); color: var(--blanc); display: inline-flex; gap: 10px; align-items: center; }
 .film-mira span { display: inline-block; font-size: 22px; color: var(--detall); animation: film-fletxa 1.4s ease-in-out infinite; }
 @keyframes film-fletxa { 50% { transform: translateX(8px); } }
 @media (max-width: 900px) { .film-mira span { transform: rotate(90deg); animation-name: film-fletxa-v; } @keyframes film-fletxa-v { 0%, 100% { transform: rotate(90deg) translateX(0); } 50% { transform: rotate(90deg) translateX(8px); } } }
@@ -674,3 +674,5 @@ html.car-obert { overflow: hidden; }
 .obra.inclina:hover .obra-llum { opacity: 1; }
 #obres-rail:has(.inclina) { padding-block: 10px; margin-block: -10px; } /* marge perquè la inclinació no quedi tallada */
 @media (min-width: 901px) { .film-mira { display: flex; justify-content: center; } }
+.film-mira { display: flex; justify-content: center; }
+@media (min-width: 901px) { .film .h2 { font-size: clamp(22px, 2.1vw, 34px); } }
