@@ -693,3 +693,4 @@ html.car-obert { overflow: hidden; }
 /* Més discret: el «Mira el vídeo» i els botons més lleugers */
 .film-mira { font-size: 13px; color: rgba(255,255,255,.6); gap: 8px; }
 .film-mira span { font-size: 17px; }
+@media (max-width: 900px) { .film-mira { display: none; } }
