@@ -678,7 +678,8 @@ html.car-obert { overflow: hidden; }
   .film .wrap { width: min(1400px, 100% - 48px); grid-template-columns: 1fr 3.1fr; gap: 44px; }
   .film .wrap > div:first-child { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 34px; }
   .film .wrap > div:first-child > * { margin: 0; }
-  .film .h2 { font-size: clamp(22px, 2.1vw, 34px); line-height: 1.35; }
+  .film .wrap > div:first-child { container-type: inline-size; }
+  .film .h2 { font-size: min(30px, 8cqw); line-height: 1.35; } /* sempre en dues línies, sigui quina sigui l'amplada de la columna */
   .film-mira { margin-top: 14px; }
 }
 @media (max-width: 900px) { .film .wrap > div:first-child { text-align: center; } .film .eyebrow { justify-content: center; } .film .h2 { text-align: center; } }
