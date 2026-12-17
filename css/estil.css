@@ -688,5 +688,5 @@ html.car-obert { overflow: hidden; }
 @media (hover: hover) and (min-width: 901px) { .serveis:hover .servei:not(:hover):not(:focus-within) img { filter: grayscale(1); } }
 @media (max-width: 900px) { .serveis:has(.obert) .servei:not(.obert) img { filter: grayscale(1); } }
 /* Secció del vídeo: el text queda centrat dins la seva columna i el vídeo una mica més petit */
-.film .eyebrow { flex-direction: column; gap: 10px; text-align: center; letter-spacing: .16em; font-size: 11px; }
+@media (min-width: 901px) { .film .eyebrow { font-size: min(12px, 3.4cqw); letter-spacing: .14em; white-space: nowrap; } }
 @media (min-width: 901px) { .film .wrap { grid-template-columns: 1fr 2.7fr; gap: 56px; } }
