@@ -698,3 +698,4 @@ html.car-obert { overflow: hidden; }
 /* Nosaltres: frase de marca sota el text */
 .qui-lema { margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: var(--negre); }
 .qui-lema b { color: var(--groc); font-weight: 600; }
+.cta-lema { margin: 14px 0 0; color: rgba(255,255,255,.8); font-size: 16px; }
