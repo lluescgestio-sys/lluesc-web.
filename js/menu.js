@@ -133,7 +133,7 @@ window.guia = function(pare, text, classe) {
   // vídeo de presentació: es baixa i s'engega sol (sense so) quan se'n veu la meitat, i s'atura en sortir
   var fv = document.querySelector(".film-video");
   if (fv) {
-    var fBarra = document.querySelector(".film-barra i"), fTorna = document.querySelector(".film-torna"), fCarregat = false;
+    var fBarra = document.querySelector(".film-barra i"), fTorna = document.querySelector(".film-fi"), fCarregat = false;
     // al mòbil, la versió vertical
     if (fv.hasAttribute("data-src-mobil") && matchMedia("(max-width: 760px)").matches) { fv.setAttribute("data-src", fv.getAttribute("data-src-mobil")); fv.poster = fv.getAttribute("data-poster-mobil"); fv.classList.add("vertical"); }
     var fCarrega = function () { if (!fCarregat) { fv.preload = "auto"; fv.src = fv.getAttribute("data-src"); fCarregat = true; } };
@@ -147,7 +147,7 @@ window.guia = function(pare, text, classe) {
     }, { threshold: 0.5 }).observe(fv);
     fv.addEventListener("timeupdate", function () { fBarra.style.transform = "scaleX(" + fv.currentTime / (fv.duration || 1) + ")"; });
     fv.addEventListener("ended", function () { if (!fv.controls) fTorna.hidden = false; });
-    fTorna.addEventListener("click", function () { fTorna.hidden = true; fv.currentTime = 0; fJuga(); });
+    fTorna.querySelector("button").addEventListener("click", function () { fTorna.hidden = true; fv.currentTime = 0; fJuga(); });
   }
   // contacte: bola del món de línies que gira fins a Catalunya i fa un zoom de cop fins al mapa d'Osona
   var zm = document.querySelector(".zona-mapa");
