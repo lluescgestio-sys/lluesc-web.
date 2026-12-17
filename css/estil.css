@@ -42,7 +42,7 @@ p { margin: 0 0 1em; }
 .lead { font-size: 19px; color: var(--suau); max-width: 60ch; }
 
 /* Botons */
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border: 2px solid var(--negre); background: var(--negre); color: var(--blanc); font-weight: 600; font-size: 15px; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 1.5px solid var(--negre); background: var(--negre); color: var(--blanc); font-weight: 500; font-size: 14px; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .btn:hover { background: var(--groc); border-color: var(--groc); color: var(--blanc); }
 .btn.line { background: transparent; color: var(--negre); }
 .btn.line:hover { background: var(--negre); color: var(--blanc); border-color: var(--negre); }
@@ -80,7 +80,7 @@ html { scroll-padding-top: 68px; }
 @keyframes menu-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .top.open #nav a { animation: none; opacity: 1; } }
 /* Contacte, en requadre al menú d'escriptori perquè es vegi més */
-.top:not(.open) #nav a[href="contacte"] { padding: 6px 16px; border: 2px solid currentColor; background: none; transition: background-color .2s, border-color .2s, color .2s; }
+.top:not(.open) #nav a[href="contacte"] { padding: 4px 13px; border: 1.5px solid currentColor; background: none; transition: background-color .2s, border-color .2s, color .2s; }
 .top:not(.open) #nav a[href="contacte"]:hover, .top:not(.open) #nav a[href="contacte"][aria-current="page"] { background: var(--groc); border-color: var(--groc); color: var(--blanc); }
 .menu-btn { display: none; margin-left: auto; background: none; border: 0; font: 600 14px "Poppins", sans-serif; align-items: center; gap: 10px; cursor: pointer; padding: 10px 0; color: inherit; }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 24px; height: 2px; background: currentColor; position: relative; }
@@ -406,7 +406,7 @@ html.amb-entrada .entrada { display: grid; place-items: center; position: fixed;
   .lead { font-size: calc(19px * var(--k)); }
   .eyebrow { font-size: calc(12px * var(--k)); }
   .h2 { font-size: calc(36px * var(--k)); }
-  .btn { font-size: calc(15px * var(--k)); padding: calc(15px * var(--k)) calc(26px * var(--k)); }
+  .btn { font-size: calc(14px * var(--k)); padding: calc(11px * var(--k)) calc(20px * var(--k)); }
   .logo { height: calc(46px * min(var(--k), 1.2)); }
   #nav a { font-size: calc(15px * var(--k)); }
   .top .wrap { gap: calc(30px * var(--k)); }
@@ -690,3 +690,6 @@ html.car-obert { overflow: hidden; }
 /* Secció del vídeo: el text queda centrat dins la seva columna i el vídeo una mica més petit */
 @media (min-width: 901px) { .film .eyebrow { font-size: min(12px, 3.4cqw); letter-spacing: .14em; white-space: nowrap; } }
 @media (min-width: 901px) { .film .wrap { grid-template-columns: 1fr 2.7fr; gap: 56px; } }
+/* Més discret: el «Mira el vídeo» i els botons més lleugers */
+.film-mira { font-size: 13px; color: rgba(255,255,255,.6); gap: 8px; }
+.film-mira span { font-size: 17px; }
