@@ -695,3 +695,6 @@ html.car-obert { overflow: hidden; }
 .film-mira span { font-size: 17px; }
 @media (max-width: 900px) { .film-mira { display: none; } }
 .film-mira { display: none; }
+/* Nosaltres: frase de marca sota el text */
+.qui-lema { margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: var(--negre); }
+.qui-lema b { color: var(--groc); font-weight: 600; }
