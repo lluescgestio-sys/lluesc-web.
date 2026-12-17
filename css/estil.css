@@ -683,3 +683,7 @@ html.car-obert { overflow: hidden; }
   .film-mira { margin-top: 14px; }
 }
 @media (max-width: 900px) { .film .wrap > div:first-child { text-align: center; } .film .eyebrow { justify-content: center; } .film .h2 { text-align: center; } }
+/* serveis: el que no està seleccionat es veu en blanc i negre i el que s'obre, en color */
+.servei img { transition: transform .7s cubic-bezier(.2,.7,.3,1), filter .5s ease; }
+@media (hover: hover) and (min-width: 901px) { .serveis:hover .servei:not(:hover):not(:focus-within) img { filter: grayscale(1); } }
+@media (max-width: 900px) { .serveis:has(.obert) .servei:not(.obert) img { filter: grayscale(1); } }
