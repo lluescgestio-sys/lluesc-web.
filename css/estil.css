@@ -95,7 +95,7 @@ html { scroll-padding-top: 68px; }
 .hero h1 em { font-style: normal; color: var(--blanc); background: var(--groc); padding: 0 .12em; display: inline-block; line-height: 1.25; margin-top: .12em; }
 .hero .lead { color: rgba(255,255,255,.75); margin-top: 26px; }
 .hero .eyebrow { color: rgba(255,255,255,.7); }
-@media (max-width: 760px) { .hero h1 { font-size: min(34px, calc((100vw - 40px) / 9.6)); white-space: nowrap; } .hero .eyebrow { font-size: 10px; letter-spacing: .14em; white-space: nowrap; margin-bottom: 12px; } }
+@media (max-width: 760px) { .br-pc { display: none; } .hero h1 { font-size: min(25px, calc((100vw - 40px) / 15)); white-space: nowrap; } .hero .eyebrow { font-size: 10px; letter-spacing: .14em; white-space: nowrap; margin-bottom: 12px; } }
 .hero-img { position: absolute; inset: 0; }
 .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,30,28,.9) 0%, rgba(30,30,28,.72) 40%, rgba(30,30,28,.15) 75%, rgba(30,30,28,0) 100%); }
 .hero .wrap > div:first-child { position: relative; z-index: 1; }
