@@ -59,7 +59,6 @@ p { margin: 0 0 1em; }
 /* Logo (SVG en línia, pren el color del text) */
 .logo-svg { display: block; height: 100%; width: auto; fill: currentColor; }
 .logo-svg .c { fill: var(--detall); } /* la C del logo és sempre groga */
-.logo-svg text { font-family: var(--tit); }
 
 /* Capçalera */
 .top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; color: var(--negre); transition: color .3s; }
@@ -323,7 +322,7 @@ footer .peu-marca .c { fill: var(--detall); }
   /* al mòbil el logo de la barra va sense CONSTRUCTOR: s'amaga el text i es retalla l'espai que deixa a sota (745 → 560 del viewBox) */
   .top .logo { overflow: hidden; }
   .top .logo-svg { height: calc(100% * 745 / 560); }
-  .top .logo-svg text { display: none; }
+  .top .logo-svg .ct { display: none; }
   .top.open #nav { top: 50px; }
   .sec { padding-block: 72px; }
   .obres { gap: 16px; }
@@ -341,14 +340,14 @@ footer .peu-marca .c { fill: var(--detall); }
 html.amb-entrada body { overflow: hidden; }
 html.amb-entrada .entrada { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--groc); color: var(--blanc); cursor: pointer; animation: intro-surt .35s cubic-bezier(.76,0,.24,1) 1.45s forwards; }
 .intro-logo { width: min(64vw, 420px); height: auto; overflow: visible; }
-.intro-logo path, .intro-logo text, .intro-logo g, .intro-logo rect { transform-box: fill-box; transform-origin: center; }
+.intro-logo path, .intro-logo g, .intro-logo rect { transform-box: fill-box; transform-origin: center; }
 .entrada .r { opacity: 0; animation: intro-teulada .28s cubic-bezier(.2,.8,.2,1) forwards; }
 .entrada .r:nth-child(1) { animation-delay: .8s; }
 .entrada .r:nth-child(2) { opacity: 1; animation: intro-carrega 1.05s both; }
 .entrada .r:nth-child(3) { animation-delay: .73s; }
 .entrada .lletres { clip-path: inset(0 100% 0 0); animation: intro-escriu .3s cubic-bezier(.65,0,.35,1) .83s forwards; }
 .entrada .c { opacity: 0; transform: scale(.4); animation: intro-c .23s cubic-bezier(.34,1.56,.64,1) 1.08s forwards; }
-.entrada text { opacity: 0; animation: intro-fade .25s ease-out 1.18s forwards; }
+.entrada .ct { opacity: 0; animation: intro-fade .25s ease-out 1.18s forwards; }
 /* La grua arriba ràpid, frena, la càrrega es balanceja, baixa la teulada, la deixa i se'n va */
 .grua .bloc { fill: var(--blanc); }
 .entrada .brac { animation: intro-brac 1.05s both; }
